@@ -343,10 +343,10 @@ public:
     QByteArray data();
     void setData(const QByteArray &ba);
 
-    void setHexCaps(const bool isCaps);
+    void setHexCaps(bool isCaps);
     bool hexCaps() const;
 
-    void setDynamicBytesPerLine(const bool isDynamic);
+    void setDynamicBytesPerLine(bool isDynamic);
     bool dynamicBytesPerLine() const;
 
     bool highlighting() const;
