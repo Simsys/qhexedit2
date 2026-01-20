@@ -36,7 +36,7 @@ public:
     qint64 findNext();
     Ui::SearchDialog *ui;
 
-private slots:
+private Q_SLOTS:
     void on_pbFind_clicked();
     void on_pbReplace_clicked();
     void on_pbReplaceAll_clicked();

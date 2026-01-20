@@ -38,10 +38,10 @@ public:
     void load(QHexEdit *hexedit);
     void save(QHexEdit *hexedit);
 
-public slots:
+public Q_SLOTS:
     virtual void accept();
 
-private slots:
+private Q_SLOTS:
     void on_pbHighlightingColor_clicked();
     void on_pbWidgetFont_clicked();
     void on_cbPalette_currentIndexChanged(int index);

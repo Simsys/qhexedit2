@@ -288,7 +288,7 @@ public:
     */
     QString toReadableString();
 
-public slots:
+public Q_SLOTS:
     /*! Redoes the last operation. If there is no operation to redo, i.e.
       there is no redo step in the undo/redo history, nothing happens.
       */
@@ -299,7 +299,7 @@ public slots:
       */
     void undo();
 
-signals:
+Q_SIGNALS:
 
     /*! Contains the address, where the cursor is located. */
     void currentAddressChanged(qint64 address);
@@ -343,10 +343,10 @@ public:
     QByteArray data();
     void setData(const QByteArray &ba);
 
-    void setHexCaps(const bool isCaps);
+    void setHexCaps(bool isCaps);
     bool hexCaps() const;
 
-    void setDynamicBytesPerLine(const bool isDynamic);
+    void setDynamicBytesPerLine(bool isDynamic);
     bool dynamicBytesPerLine() const;
 
     bool highlighting() const;
@@ -383,7 +383,7 @@ private:
     void readBuffers();
     QString toReadable(const QByteArray &ba) const;
 
-private slots:
+private Q_SLOTS:
     void adjust();                              // recalc pixel positions
     void dataChangedPrivate(int idx=0);         // emit dataChanged() signal
     void refresh();                             // ensureVisible() and readBuffers()

@@ -314,7 +314,7 @@ void QHexEdit::setReadOnly(bool readOnly)
     _readOnly = readOnly;
 }
 
-void QHexEdit::setHexCaps(const bool isCaps)
+void QHexEdit::setHexCaps(bool isCaps)
 {
     _hexCaps = isCaps;
     viewport()->update();
@@ -325,7 +325,7 @@ bool QHexEdit::hexCaps() const
     return _hexCaps;
 }
 
-void QHexEdit::setDynamicBytesPerLine(const bool isDynamic)
+void QHexEdit::setDynamicBytesPerLine(bool isDynamic)
 {
     _dynamicBytesPerLine = isDynamic;
     resizeEvent(nullptr);

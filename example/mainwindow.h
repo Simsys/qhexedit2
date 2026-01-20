@@ -46,7 +46,7 @@ protected:
     void dragEnterEvent(QDragEnterEvent *event);
     void dropEvent(QDropEvent *event);
 
-private slots:
+private Q_SLOTS:
     void about();
     void dataChanged();
     void open();
