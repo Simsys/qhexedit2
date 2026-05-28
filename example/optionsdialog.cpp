@@ -24,9 +24,9 @@
 #include "optionsdialog.h"
 #include "ui_optionsdialog.h"
 
-OptionsDialog::OptionsDialog(QWidget *parent) :
-    QDialog(parent),
-    ui(new Ui::OptionsDialog)
+OptionsDialog::OptionsDialog(QWidget *parent)
+    : QDialog(parent)
+    , ui(new Ui::OptionsDialog)
 {
     ui->setupUi(this);
 
@@ -128,14 +128,13 @@ void OptionsDialog::on_cbPalette_currentIndexChanged(int index)
 {
     QSettings settings;
     settings.setValue("Theme", index);
-    
-    switch (index)
-    {
-        case 1:
-            qApp->setPalette(_darkMode);
-            break;
-        default:
-            qApp->setPalette(_defaultMode);
-            break;
+
+    switch (index) {
+    case 1:
+        qApp->setPalette(_darkMode);
+        break;
+    default:
+        qApp->setPalette(_defaultMode);
+        break;
     }
 }

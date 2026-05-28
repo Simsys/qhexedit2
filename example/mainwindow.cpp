@@ -16,19 +16,19 @@
 * License along with this library; if not, see
 * https://www.gnu.org/licenses/
 */
-#include <QFileDialog>
-#include <QMessageBox>
-#include <QApplication>
-#include <QStatusBar>
-#include <QLabel>
 #include <QAction>
-#include <QMenuBar>
-#include <QToolBar>
+#include <QApplication>
 #include <QColorDialog>
-#include <QFontDialog>
 #include <QDragEnterEvent>
 #include <QDropEvent>
+#include <QFileDialog>
+#include <QFontDialog>
+#include <QLabel>
+#include <QMenuBar>
+#include <QMessageBox>
+#include <QStatusBar>
 #include <QStyleFactory>
+#include <QToolBar>
 
 #include "mainwindow.h"
 
@@ -37,7 +37,7 @@
 /*****************************************************************************/
 MainWindow::MainWindow()
 {
-    setAcceptDrops( true );
+    setAcceptDrops(true);
     init();
     setCurrentFile("");
 }
@@ -49,30 +49,28 @@ void MainWindow::closeEvent(QCloseEvent *event)
 {
     writeSettings();
 
-    if (isModified)
-    {
+    if (isModified) {
         QMessageBox msgBox;
         msgBox.setText(tr("The file has been modified."));
         msgBox.setInformativeText(tr("Do you want to save your changes?"));
         msgBox.setStandardButtons(QMessageBox::Save | QMessageBox::Discard | QMessageBox::Cancel);
         msgBox.setDefaultButton(QMessageBox::Save);
         switch (msgBox.exec()) {
-            case QMessageBox::Save:
-                save();
-                event->accept();
-                break;
-            case QMessageBox::Discard:
-                event->accept();
-                break;
-            default:
-                event->ignore();
-                break;
+        case QMessageBox::Save:
+            save();
+            event->accept();
+            break;
+        case QMessageBox::Discard:
+            event->accept();
+            break;
+        default:
+            event->ignore();
+            break;
         }
     } else {
         event->accept();
     }
 }
-
 
 void MainWindow::dragEnterEvent(QDragEnterEvent *event)
 {
@@ -80,11 +78,9 @@ void MainWindow::dragEnterEvent(QDragEnterEvent *event)
         event->accept();
 }
 
-
 void MainWindow::dropEvent(QDropEvent *event)
 {
-    if (event->mimeData()->hasUrls())
-    {
+    if (event->mimeData()->hasUrls()) {
         QList<QUrl> urls = event->mimeData()->urls();
         QString filePath = urls.at(0).toLocalFile();
         loadFile(filePath);
@@ -97,8 +93,7 @@ void MainWindow::dropEvent(QDropEvent *event)
 /*****************************************************************************/
 void MainWindow::about()
 {
-   QMessageBox::about(this, tr("About QHexEdit"),
-            tr("The QHexEdit example is a short Demo of the QHexEdit Widget."));
+    QMessageBox::about(this, tr("About QHexEdit"), tr("The QHexEdit example is a short Demo of the QHexEdit Widget."));
 }
 
 void MainWindow::dataChanged()
@@ -137,8 +132,7 @@ bool MainWindow::save()
 
 bool MainWindow::saveAs()
 {
-    QString fileName = QFileDialog::getSaveFileName(this, tr("Save As"),
-                                                    curFile);
+    QString fileName = QFileDialog::getSaveFileName(this, tr("Save As"), curFile);
     if (fileName.isEmpty())
         return false;
 
@@ -148,14 +142,10 @@ bool MainWindow::saveAs()
 void MainWindow::saveSelectionToReadableFile()
 {
     QString fileName = QFileDialog::getSaveFileName(this, tr("Save To Readable File"));
-    if (!fileName.isEmpty())
-    {
+    if (!fileName.isEmpty()) {
         QFile file(fileName);
         if (!file.open(QFile::WriteOnly | QFile::Text)) {
-            QMessageBox::warning(this, tr("QHexEdit"),
-                                 tr("Cannot write file %1:\n%2.")
-                                 .arg(fileName)
-                                 .arg(file.errorString()));
+            QMessageBox::warning(this, tr("QHexEdit"), tr("Cannot write file %1:\n%2.").arg(fileName).arg(file.errorString()));
             return;
         }
 
@@ -170,14 +160,10 @@ void MainWindow::saveSelectionToReadableFile()
 void MainWindow::saveToReadableFile()
 {
     QString fileName = QFileDialog::getSaveFileName(this, tr("Save To Readable File"));
-    if (!fileName.isEmpty())
-    {
+    if (!fileName.isEmpty()) {
         QFile file(fileName);
         if (!file.open(QFile::WriteOnly | QFile::Text)) {
-            QMessageBox::warning(this, tr("QHexEdit"),
-                                 tr("Cannot write file %1:\n%2.")
-                                 .arg(fileName)
-                                 .arg(file.errorString()));
+            QMessageBox::warning(this, tr("QHexEdit"), tr("Cannot write file %1:\n%2.").arg(fileName).arg(file.errorString()));
             return;
         }
 
@@ -390,10 +376,7 @@ void MainWindow::loadFile(const QString &fileName)
 {
     file.setFileName(fileName);
     if (!hexEdit->setData(file)) {
-        QMessageBox::warning(this, tr("QHexEdit"),
-                             tr("Cannot read file %1:\n%2.")
-                             .arg(fileName)
-                             .arg(file.errorString()));
+        QMessageBox::warning(this, tr("QHexEdit"), tr("Cannot read file %1:\n%2.").arg(fileName).arg(file.errorString()));
         return;
     }
     setCurrentFile(fileName);
@@ -443,8 +426,7 @@ bool MainWindow::saveFile(const QString &fileName)
     bool ok = hexEdit->write(file);
     if (QFile::exists(fileName))
         ok = QFile::remove(fileName);
-    if (ok)
-    {
+    if (ok) {
         file.setFileName(tmpFileName);
         ok = file.copy(fileName);
         if (ok) {
@@ -456,9 +438,7 @@ bool MainWindow::saveFile(const QString &fileName)
     QApplication::restoreOverrideCursor();
 
     if (!ok) {
-        QMessageBox::warning(this, tr("QHexEdit"),
-                             tr("Cannot write file %1.")
-                             .arg(fileName));
+        QMessageBox::warning(this, tr("QHexEdit"), tr("Cannot write file %1.").arg(fileName));
         return false;
     }
 

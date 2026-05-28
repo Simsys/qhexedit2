@@ -20,10 +20,10 @@
 
 #include <QApplication>
 #include <QStyleFactory>
-#include <QtGui>
 #include <QtCore>
+#include <QtGui>
 
-ColoredArea::ColoredArea() 
+ColoredArea::ColoredArea()
 {
     _posStart = 0;
     _posEnd = 0;
@@ -98,12 +98,11 @@ void ColoredArea::setRange(qint64 posStart, qint64 posEnd)
     _posEnd = posEnd;
 }
 
-void ColoredArea::clear() 
+void ColoredArea::clear()
 {
     _posStart = 0;
     _posEnd = 0;
 }
-
 
 /********************************************* */
 
@@ -126,20 +125,16 @@ void ColorManager::setPalette(const QPalette &palette)
 ColoredArea ColorManager::markedArea(qint64 pos, Area area, Chunks *chunks) const
 {
     // prio 1 selection
-    if (pos >= _selection.posStart() && pos < _selection.posEnd())
-    {
+    if (pos >= _selection.posStart() && pos < _selection.posEnd()) {
         return _selection;
     }
     // prio 2 highlighting (changed data)
-    if (chunks->dataChanged(pos))
-    {
+    if (chunks->dataChanged(pos)) {
         return _highlighting;
     }
     // prio 3 user defined areas
-    foreach (ColoredArea area, _userAreas)
-    {
-        if (pos >= area.posStart() && pos < area.posEnd())
-        {
+    foreach (ColoredArea area, _userAreas) {
+        if (pos >= area.posStart() && pos < area.posEnd()) {
             return area;
         }
     }
@@ -150,15 +145,15 @@ ColoredArea ColorManager::markedArea(qint64 pos, Area area, Chunks *chunks) cons
 const ColoredArea &ColorManager::notMarked(Area area) const
 {
     switch (area) {
-        case Area::Address:
-            return _address;
-            break;
-        case Area::Ascii:
-            return _ascii;
-            break;
-        case Area::Hex:
-            return _hex;
-            break;
+    case Area::Address:
+        return _address;
+        break;
+    case Area::Ascii:
+        return _ascii;
+        break;
+    case Area::Hex:
+        return _hex;
+        break;
     }
     return _hex; // should never happen
 }
@@ -173,12 +168,12 @@ ColoredArea &ColorManager::selection()
     return _selection;
 }
 
-const ColoredArea& ColorManager::highlighting() const
+const ColoredArea &ColorManager::highlighting() const
 {
     return _highlighting;
 }
 
-ColoredArea& ColorManager::highlighting()
+ColoredArea &ColorManager::highlighting()
 {
     return _highlighting;
 }

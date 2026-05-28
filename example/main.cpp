@@ -21,9 +21,9 @@
 #include <QCommandLineParser>
 #include <QFile>
 #include <QIcon>
+#include <QLibraryInfo>
 #include <QLocale>
 #include <QTranslator>
-#include <QLibraryInfo>
 
 #include "mainwindow.h"
 
@@ -33,18 +33,15 @@ struct ParsedOptions
     QString file = "";
 };
 
-struct CommandLineParseResult {
-    enum class Status {
-        Ok,
-        Error,
-        VersionRequested,
-        HelpRequested
-    };
+struct CommandLineParseResult
+{
+    enum class Status { Ok, Error, VersionRequested, HelpRequested };
     Status statusCode = Status::Ok;
     std::optional<QString> errorString = std::nullopt;
 };
 
-CommandLineParseResult parseCommandLine(QCommandLineParser &parser, ParsedOptions *query) {
+CommandLineParseResult parseCommandLine(QCommandLineParser &parser, ParsedOptions *query)
+{
     using Status = CommandLineParseResult::Status;
 
     const QCommandLineOption helpOption = parser.addHelpOption();
@@ -52,23 +49,23 @@ CommandLineParseResult parseCommandLine(QCommandLineParser &parser, ParsedOption
     parser.addPositionalArgument("file", "File to open");
 
     if (!parser.parse(QCoreApplication::arguments()))
-        return { Status::Error, parser.errorText() };
+        return {Status::Error, parser.errorText()};
 
     if (parser.isSet(versionOption))
-        return { Status::VersionRequested };
+        return {Status::VersionRequested};
 
     if (parser.isSet(helpOption))
-        return { Status::HelpRequested };
+        return {Status::HelpRequested};
 
     const QStringList positionalArguments = parser.positionalArguments();
     if (!positionalArguments.isEmpty()) {
         if (positionalArguments.size() > 1)
-            return { Status::Error, "Several 'name' arguments specified." };
+            return {Status::Error, "Several 'name' arguments specified."};
         query->hasFile = true;
         query->file = positionalArguments.first();
     }
 
-    return { Status::Ok };
+    return {Status::Ok};
 }
 
 int main(int argc, char *argv[])
@@ -87,11 +84,11 @@ int main(int argc, char *argv[])
 
     QTranslator translator_qt;
 
-    #if QT_VERSION < 0x060000
+#if QT_VERSION < 0x060000
     QString path = QLibraryInfo::location(QLibraryInfo::TranslationsPath);
-    #else
+#else
     QString path = QLibraryInfo::path(QLibraryInfo::TranslationsPath);
-    #endif
+#endif
 
     if (translator_qt.load(QLocale(), "qt", "_", path))
         QCoreApplication::installTranslator(&translator_qt);
@@ -106,22 +103,22 @@ int main(int argc, char *argv[])
     CommandLineParseResult parseResult = parseCommandLine(parser, &query);
 
     switch (parseResult.statusCode) {
-        case Status::Ok:
-            break;
+    case Status::Ok:
+        break;
 
-        case Status::Error:
-            std::fputs(qPrintable(parseResult.errorString.value_or("Unknown error occurred")), stderr);
-            std::fputs("\n\n", stderr);
-            std::fputs(qPrintable(parser.helpText()), stderr);
-            return 1;
+    case Status::Error:
+        std::fputs(qPrintable(parseResult.errorString.value_or("Unknown error occurred")), stderr);
+        std::fputs("\n\n", stderr);
+        std::fputs(qPrintable(parser.helpText()), stderr);
+        return 1;
 
-        case Status::VersionRequested:
-            parser.showVersion();
-            return 0;
+    case Status::VersionRequested:
+        parser.showVersion();
+        return 0;
 
-        case Status::HelpRequested:
-            parser.showHelp();
-            return 0;
+    case Status::HelpRequested:
+        parser.showHelp();
+        return 0;
     }
 
     if (query.hasFile)

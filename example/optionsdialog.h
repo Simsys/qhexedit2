@@ -19,13 +19,13 @@
 #ifndef OPTIONSDIALOG_H
 #define OPTIONSDIALOG_H
 
-#include <QtCore>
 #include <QDialog>
+#include <QtCore>
 
 #include "../src/qhexedit.h"
 
 namespace Ui {
-    class OptionsDialog;
+class OptionsDialog;
 }
 
 class OptionsDialog : public QDialog

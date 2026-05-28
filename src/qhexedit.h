@@ -20,8 +20,8 @@
 #define QHEXEDIT_H
 
 #include <QAbstractScrollArea>
-#include <QBuffer>
 #include <QBrush>
+#include <QBuffer>
 #include <QPen>
 #include <QTimer>
 
@@ -43,7 +43,6 @@ QHexEdit is a binary editor widget for Qt.
 \version Version 0.9.0
 \image html qhexedit.png
 */
-
 
 /** QHexEdit is a hex editor widget written in C++ for the Qt (Qt4, Qt5) framework.
 It is a simple editor for binary data, just like QPlainTextEdit is for text
@@ -161,7 +160,7 @@ public:
     /*! Creates an instance of QHexEdit.
     \param parent Parent widget of QHexEdit.
     */
-    explicit QHexEdit(QWidget *parent=nullptr);
+    explicit QHexEdit(QWidget *parent = nullptr);
 
     // Access to data of qhexedit
 
@@ -174,13 +173,12 @@ public:
     /*! Gives back the data as a QByteArray starting at position \param pos and
     delivering \param count bytes.
     */
-    QByteArray dataAt(qint64 pos, qint64 count=-1) const;
+    QByteArray dataAt(qint64 pos, qint64 count = -1) const;
 
     /*! Gives back the data into a \param iODevice starting at position \param pos
     and delivering \param count bytes.
     */
-    bool write(QIODevice &iODevice, qint64 pos=0, qint64 count=-1) const;
-
+    bool write(QIODevice &iODevice, qint64 pos = 0, qint64 count = -1) const;
 
     // Char handling
 
@@ -195,7 +193,7 @@ public:
     \param pos Index position, where to remove
     \param len Amount of bytes to remove
     */
-    void remove(qint64 pos, qint64 len=1);
+    void remove(qint64 pos, qint64 len = 1);
 
     /*! Replaces a char.
     \param pos Index position, where to overwrite
@@ -203,7 +201,6 @@ public:
     The char will be overwritten and size remains constant.
     */
     void replace(qint64 pos, char ch);
-
 
     // ByteArray handling
 
@@ -222,9 +219,8 @@ public:
     */
     void replace(qint64 pos, qint64 len, const QByteArray &ba);
 
-
     // User marking areas
-    
+
     /*! Adds a user defined marking area
     \param posStart Index position, where the area starts (including)
     \param posEnd Index position where the area ends (exluding)
@@ -313,8 +309,7 @@ signals:
     /*! The signal is emitted every time, the overwrite mode is changed. */
     void overwriteModeChanged(bool state);
 
-
-/*! \cond docNever */
+    /*! \cond docNever */
 public:
     ~QHexEdit();
 
@@ -365,16 +360,17 @@ protected:
     // Handle events
     bool event(QEvent *event);
     void keyPressEvent(QKeyEvent *event);
-    void mouseMoveEvent(QMouseEvent * event);
-    void mousePressEvent(QMouseEvent * event);
+    void mouseMoveEvent(QMouseEvent *event);
+    void mousePressEvent(QMouseEvent *event);
     void paintEvent(QPaintEvent *event);
     void resizeEvent(QResizeEvent *);
     virtual bool focusNextPrevChild(bool next);
+
 private:
     // Handle selections
-    void resetSelection(qint64 pos);            // set selectionStart and selectionEnd to pos
-    void resetSelection();                      // set selectionEnd to selectionStart
-    void setSelection(qint64 pos);              // set min (if below init) or max (if greater init)
+    void resetSelection(qint64 pos); // set selectionStart and selectionEnd to pos
+    void resetSelection();           // set selectionEnd to selectionStart
+    void setSelection(qint64 pos);   // set min (if below init) or max (if greater init)
     qint64 getSelectionBegin() const;
     qint64 getSelectionEnd() const;
 
@@ -384,32 +380,32 @@ private:
     QString toReadable(const QByteArray &ba) const;
 
 private slots:
-    void adjust();                              // recalc pixel positions
-    void dataChangedPrivate(int idx=0);         // emit dataChanged() signal
-    void refresh();                             // ensureVisible() and readBuffers()
-    void updateCursor();                        // update blinking cursor
+    void adjust();                        // recalc pixel positions
+    void dataChangedPrivate(int idx = 0); // emit dataChanged() signal
+    void refresh();                       // ensureVisible() and readBuffers()
+    void updateCursor();                  // update blinking cursor
 
 private:
     // Name convention: pixel positions start with _px
-    int _pxCharWidth, _pxCharHeight;            // char dimensions (dependend on font)
-    int _pxPosHexX;                             // X-Pos of HeaxArea
-    int _pxPosAdrX;                             // X-Pos of Address Area
-    int _pxPosAsciiX;                           // X-Pos of Ascii Area
-    int _pxAreaMargin;                          // gap left and right from areas
-    int _pxCursorWidth;                         // cursor width
-    int _pxSelectionSub;                        // offset selection rect
-    int _pxCursorX;                             // current cursor pos
-    int _pxCursorY;                             // current cursor pos
+    int _pxCharWidth, _pxCharHeight; // char dimensions (dependend on font)
+    int _pxPosHexX;                  // X-Pos of HeaxArea
+    int _pxPosAdrX;                  // X-Pos of Address Area
+    int _pxPosAsciiX;                // X-Pos of Ascii Area
+    int _pxAreaMargin;               // gap left and right from areas
+    int _pxCursorWidth;              // cursor width
+    int _pxSelectionSub;             // offset selection rect
+    int _pxCursorX;                  // current cursor pos
+    int _pxCursorY;                  // current cursor pos
 
     // Name convention: absolute byte positions in chunks start with _b
-    qint64 _bSelectionBegin;                    // first position of Selection
-    qint64 _bSelectionEnd;                      // end of Selection
-    qint64 _bPosFirst;                          // position of first byte shown
-    qint64 _bPosLast;                           // position of last byte shown
-    qint64 _bPosCurrent;                        // current position
+    qint64 _bSelectionBegin; // first position of Selection
+    qint64 _bSelectionEnd;   // end of Selection
+    qint64 _bPosFirst;       // position of first byte shown
+    qint64 _bPosLast;        // position of last byte shown
+    qint64 _bPosCurrent;     // current position
 
     // variables to store the property values
-    bool _addressArea;                          // left area of QHexEdit
+    bool _addressArea; // left area of QHexEdit
     int _addressWidth;
     bool _asciiArea;
     qint64 _addressOffset;
@@ -423,23 +419,23 @@ private:
     bool _dynamicBytesPerLine;
 
     // other variables
-    bool _editAreaIsAscii;                      // flag about the ascii mode edited
-    int _addrDigits;                            // real no of addressdigits, may be > addressWidth
-    bool _blink;                                // help get cursor blinking
-    QBuffer _bData;                             // buffer, when setup with QByteArray
-    Chunks *_chunks;                            // IODevice based access to data
-    QTimer _cursorTimer;                        // for blinking cursor
-    qint64 _cursorPosition;                     // absolute position of cursor, 1 Byte == 2 tics
-    QRect _cursorRect;                          // physical dimensions of cursor
-    QByteArray _data;                           // QHexEdit's data, when setup with QByteArray
-    QByteArray _dataShown;                      // data in the current View
-    QByteArray _hexDataShown;                   // data in view, transformed to hex
-    qint64 _lastEventSize;                      // size, which was emitted last time
-    QByteArray _markedShown;                    // marked data in view
-    bool _modified;                             // Is any data in editor modified?
-    int _rowsShown;                             // lines of text shown
-    UndoStack * _undoStack;                     // stack to store edit actions for undo/redo
-    ColorManager * _colorManager;               // holds highlighting, selection and other area colors
+    bool _editAreaIsAscii;       // flag about the ascii mode edited
+    int _addrDigits;             // real no of addressdigits, may be > addressWidth
+    bool _blink;                 // help get cursor blinking
+    QBuffer _bData;              // buffer, when setup with QByteArray
+    Chunks *_chunks;             // IODevice based access to data
+    QTimer _cursorTimer;         // for blinking cursor
+    qint64 _cursorPosition;      // absolute position of cursor, 1 Byte == 2 tics
+    QRect _cursorRect;           // physical dimensions of cursor
+    QByteArray _data;            // QHexEdit's data, when setup with QByteArray
+    QByteArray _dataShown;       // data in the current View
+    QByteArray _hexDataShown;    // data in view, transformed to hex
+    qint64 _lastEventSize;       // size, which was emitted last time
+    QByteArray _markedShown;     // marked data in view
+    bool _modified;              // Is any data in editor modified?
+    int _rowsShown;              // lines of text shown
+    UndoStack *_undoStack;       // stack to store edit actions for undo/redo
+    ColorManager *_colorManager; // holds highlighting, selection and other area colors
     /*! \endcond docNever */
 };
 

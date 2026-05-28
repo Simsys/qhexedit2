@@ -19,13 +19,12 @@
 #include "testchunks.h"
 #include <cstdlib>
 
-
-TestChunks::TestChunks(QTextStream &log, QString tName, int size, bool random, int saveFile) : _chunks(nullptr)
+TestChunks::TestChunks(QTextStream &log, QString tName, int size, bool random, int saveFile)
+    : _chunks(nullptr)
 {
     char hex[] = "0123456789abcdef";
     srand(0);
-    for (int idx=0; idx < size; idx++)
-    {
+    for (int idx = 0; idx < size; idx++) {
         if (random)
             _data += char(rand() % 0x100);
         else
@@ -44,13 +43,11 @@ TestChunks::TestChunks(QTextStream &log, QString tName, int size, bool random, i
 
 void TestChunks::random(int count)
 {
-    for (int idx=1; idx < count; idx++)
-    {
+    for (int idx = 1; idx < count; idx++) {
         int action = rand() % 3;
         int pos = rand() % _data.size();
         char b = char(rand() % 0x100);
-        switch (action)
-        {
+        switch (action) {
         case 0:
             removeAt(pos);
             break;
@@ -66,25 +63,25 @@ void TestChunks::random(int count)
 
 void TestChunks::insert(qint64 pos, char b)
 {
-    _data.insert((int)pos, b);
-    _copy.insert((int)pos, char(0));
-    _highlighted.insert((int)pos, 1);
+    _data.insert((int) pos, b);
+    _copy.insert((int) pos, char(0));
+    _highlighted.insert((int) pos, 1);
     _chunks.insert(pos, b);
     compare();
 }
 
 void TestChunks::overwrite(qint64 pos, char b)
 {
-    _data[(int)pos] = b;
-    _highlighted[(int)pos] = 1;
+    _data[(int) pos] = b;
+    _highlighted[(int) pos] = 1;
     _chunks.overwrite(pos, b);
     compare();
 }
 
 void TestChunks::removeAt(qint64 pos)
 {
-    _data.remove((int)pos, 1);
-    _highlighted.remove((int)pos, 1);
+    _data.remove((int) pos, 1);
+    _highlighted.remove((int) pos, 1);
     _chunks.removeAt(pos);
     compare();
 }
@@ -104,8 +101,7 @@ void TestChunks::compare()
 
     int chunkSize = _chunks.chunkSize();
     QString tName = QString("logs/%1_%2_%3").arg(_tName).arg(_tCnt).arg(chunkSize);
-    if (error || (_tCnt >= _saveFile))
-    {
+    if (error || (_tCnt >= _saveFile)) {
         QFile file1(tName + "_data.txt");
         file1.open(QIODevice::WriteOnly);
         file1.write(_data);
@@ -127,15 +123,11 @@ void TestChunks::compare()
         file4.close();
     }
 
-    if (error)
-    {
+    if (error) {
         qDebug() << "NOK " << tName;
         *_log << "NOK " << tName << "\n";
-    }
-    else
-    {
+    } else {
         qDebug() << "OK " << tName;
         *_log << "OK " << tName << "\n";
     }
-
 }

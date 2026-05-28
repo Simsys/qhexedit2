@@ -44,9 +44,9 @@ struct Chunk
     qint64 absPos;
 };
 
-class Chunks: public QObject
+class Chunks : public QObject
 {
-Q_OBJECT
+    Q_OBJECT
 public:
     // Constructors and file settings
     explicit Chunks(QObject *parent);
@@ -54,8 +54,8 @@ public:
     bool setIODevice(QIODevice &ioDevice);
 
     // Getting data out of Chunks
-    QByteArray data(qint64 pos=0, qint64 count=-1, QByteArray *highlighted=0) const;
-    bool write(QIODevice &iODevice, qint64 pos=0, qint64 count=-1) const;
+    QByteArray data(qint64 pos = 0, qint64 count = -1, QByteArray *highlighted = 0) const;
+    bool write(QIODevice &iODevice, qint64 pos = 0, qint64 count = -1) const;
 
     // Set and get highlighting infos
     void setDataChanged(qint64 pos, bool dataChanged);
@@ -75,11 +75,10 @@ public:
     qint64 pos() const;
     qint64 size() const;
 
-
 private:
     int getChunkIndex(qint64 absPos) const;
 
-    QIODevice * _ioDevice;
+    QIODevice *_ioDevice;
     qint64 _pos;
     qint64 _size;
     mutable QList<Chunk> _chunks;
