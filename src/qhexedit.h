@@ -361,6 +361,9 @@ public:
     bool isReadOnly() const;
     void setReadOnly(bool readOnly);
 
+    qint64 bPosFirst() const;
+    qint64 bPosLast() const;
+
 protected:
     // Handle events
     bool event(QEvent *event);

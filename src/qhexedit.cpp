@@ -1212,3 +1212,13 @@ void QHexEdit::updateCursor()
         _blink = true;
     viewport()->update(_cursorRect);
 }
+
+qint64 QHexEdit::bPosLast() const
+{
+    return _bPosLast;
+}
+
+qint64 QHexEdit::bPosFirst() const
+{
+    return _bPosFirst;
+}
